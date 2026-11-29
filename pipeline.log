@@ -1,0 +1,282 @@
+[2026-11-29T10:07:16.788Z] Initializing DevOps pipeline...
+[2026-11-29T10:07:16.790Z] Extracting source archive (filtering node_modules, target, build, .git)...
+[2026-11-29T10:07:16.823Z] ZIP extraction completed.
+[2026-11-29T10:07:16.824Z] [FILESCAN] Scanning extracted files (magic bytes, ClamAV, YARA, entropy, secrets, nested archives)...
+[2026-11-29T10:07:16.858Z] [FILESCAN] ClamAV not available — skipping per-file AV scan.
+[2026-11-29T10:07:16.860Z] [FILESCAN] YARA/rules not available — skipping malware rule scan.
+[2026-11-29T10:07:16.871Z] [FILESCAN] trufflehog not installed — skipping verified-secret scan.
+[2026-11-29T10:07:16.992Z] [FILESCAN] [+] All file scan gates passed.
+[2026-11-29T10:07:17.027Z] Detected Tech Stack / Framework: FLASK
+[2026-11-29T10:07:17.047Z] Detected Architecture: MONOLITHIC
+[2026-11-29T10:07:17.132Z] [VALIDATION] Running pre-build static analysis checks...
+[2026-11-29T10:07:17.136Z] [VALIDATION] [SUCCESS] Pre-build validation complete. No configuration warnings found!
+[2026-11-29T10:07:17.143Z] [+] Docker daemon available via named pipe. Using isolated container build.
+[2026-11-29T10:07:17.145Z] Auditing package dependencies for deprecations & stable upgrades...
+[2026-11-29T10:07:18.501Z] [DEPENDENCY-AUDIT] Found 3 recommended stable upgrade(s).
+[2026-11-29T10:07:18.549Z] [DEPENDENCY-AUDIT] Rewriting dependency files with new versions...
+[2026-11-29T10:07:18.553Z]   - Upgraded pip package: Flask ➔ ==3.1.3
+[2026-11-29T10:07:18.557Z]   - Upgraded pip package: psycopg2-binary ➔ ==2.9.13
+[2026-11-29T10:07:18.560Z]   - Upgraded pip package: gunicorn ➔ ==27.0.1
+[2026-11-29T10:07:18.561Z] [+] Dependency file rewrites complete.
+[2026-11-29T10:07:18.562Z] [ENV] No .env files configured for this build.
+[2026-11-29T10:07:18.562Z] Running pre-build static analysis for hardcoded credentials...
+[2026-11-29T10:07:18.583Z] [+] No hardcoded credentials detected in source code.
+[2026-11-29T10:07:18.583Z] [PERF-OPTIMIZE] Running automated build speed & performance optimizer...
+[2026-11-29T10:07:18.585Z]   ↪ [PERF-OPTIMIZE] Python: Enabled --prefer-binary to skip C-extension compilation delays
+[2026-11-29T10:07:18.586Z] [PERF-OPTIMIZE] ✅ Applied 1 performance optimization(s). Project build speed accelerated!
+[2026-11-29T10:07:18.587Z] Starting compilation/build step...
+[2026-11-29T10:07:18.653Z] Using local cached image: python:3.12-slim
+[2026-11-29T10:07:18.654Z] Starting Step: COMPILE/BUILD using container python:3.12-slim...
+[2026-11-29T10:08:20.343Z] [COMPILE/BUILD] TRequirement already satisfied: pip in ./.venv/lib/python3.12/site-packages (25.0.1)
+[2026-11-29T10:08:21.084Z] [COMPILE/BUILD] Collecting pip
+[2026-11-29T10:08:21.137Z] [COMPILE/BUILD] ;  Using cached pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+[2026-11-29T10:08:21.201Z] [COMPILE/BUILD] 0Using cached pip-26.3-py3-none-any.whl (2.0 MB)
+[2026-11-29T10:08:21.267Z] [COMPILE/BUILD] #Installing collected packages: pip
+[2026-11-29T10:08:21.267Z] [COMPILE/BUILD] Attempting uninstall: pip
+[2026-11-29T10:08:21.292Z] [COMPILE/BUILD] ,    Found existing installation: pip 25.0.1
+[2026-11-29T10:08:32.134Z] [COMPILE/BUILD] Uninstalling pip-25.0.1:
+[2026-11-29T10:08:33.761Z] [COMPILE/BUILD] *      Successfully uninstalled pip-25.0.1
+[2026-11-29T10:09:31.142Z] [COMPILE/BUILD] Successfully installed pip-26.3
+[2026-11-29T10:09:38.721Z] [COMPILE/BUILD] <Collecting Flask==3.1.3 (from -r requirements.txt (line 1))
+[2026-11-29T10:09:38.778Z] [COMPILE/BUILD] >  Using cached flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+[2026-11-29T10:09:39.236Z] [COMPILE/BUILD] GCollecting psycopg2-binary==2.9.13 (from -r requirements.txt (line 2))
+[2026-11-29T10:09:39.354Z] [COMPILE/BUILD] s  Using cached psycopg2_binary-2.9.13-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+[2026-11-29T10:09:39.731Z] [COMPILE/BUILD] @Collecting gunicorn==27.0.1 (from -r requirements.txt (line 3))
+[2026-11-29T10:09:39.891Z] [COMPILE/BUILD] B  Using cached gunicorn-27.0.1-py3-none-any.whl.metadata (5.6 kB)
+[2026-11-29T10:09:40.204Z] [COMPILE/BUILD] LCollecting blinker>=1.9.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+[2026-11-29T10:09:40.276Z] [COMPILE/BUILD] @  Using cached blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+[2026-11-29T10:09:40.635Z] [COMPILE/BUILD] JCollecting click>=8.1.3 (from Flask==3.1.3->-r requirements.txt (line 1))
+[2026-11-29T10:09:40.741Z] [COMPILE/BUILD] >  Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+[2026-11-29T10:09:41.136Z] [COMPILE/BUILD] QCollecting itsdangerous>=2.2.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+[2026-11-29T10:09:41.200Z] [COMPILE/BUILD] E  Using cached itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+[2026-11-29T10:09:41.584Z] [COMPILE/BUILD] KCollecting jinja2>=3.1.2 (from Flask==3.1.3->-r requirements.txt (line 1))
+[2026-11-29T10:09:41.702Z] [COMPILE/BUILD] ?  Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+[2026-11-29T10:09:42.258Z] [COMPILE/BUILD] OCollecting markupsafe>=2.1.1 (from Flask==3.1.3->-r requirements.txt (line 1))
+[2026-11-29T10:09:42.398Z] [COMPILE/BUILD] �  Using cached markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+[2026-11-29T10:09:42.824Z] [COMPILE/BUILD] MCollecting werkzeug>=3.1.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+[2026-11-29T10:09:42.962Z] [COMPILE/BUILD] A  Using cached werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+[2026-11-29T10:09:43.097Z] [COMPILE/BUILD] 3Using cached flask-3.1.3-py3-none-any.whl (103 kB)
+[2026-11-29T10:09:43.214Z] [COMPILE/BUILD] hUsing cached psycopg2_binary-2.9.13-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+[2026-11-29T10:09:43.411Z] [COMPILE/BUILD] 7Using cached gunicorn-27.0.1-py3-none-any.whl (263 kB)
+[2026-11-29T10:09:43.544Z] [COMPILE/BUILD] 5Using cached blinker-1.9.0-py3-none-any.whl (8.5 kB)
+[2026-11-29T10:09:43.707Z] [COMPILE/BUILD] 3Using cached click-8.5.1-py3-none-any.whl (126 kB)
+[2026-11-29T10:09:43.888Z] [COMPILE/BUILD] 9Using cached itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+[2026-11-29T10:09:43.951Z] [COMPILE/BUILD] 4Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+[2026-11-29T10:09:44.002Z] [COMPILE/BUILD] wUsing cached markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+[2026-11-29T10:09:44.100Z] [COMPILE/BUILD] 6Using cached werkzeug-3.1.9-py3-none-any.whl (228 kB)
+[2026-11-29T10:09:45.008Z] [COMPILE/BUILD] |Installing collected packages: psycopg2-binary, markupsafe, itsdangerous, gunicorn, click, blinker, werkzeug, jinja2, Flask
+[2026-11-29T10:10:10.204Z] [COMPILE/BUILD] �Successfully installed Flask-3.1.3 blinker-1.9.0 click-8.5.1 gunicorn-27.0.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 psycopg2-binary-2.9.13 werkzeug-3.1.9
+[2026-11-29T10:10:10.688Z] Step Completed: COMPILE/BUILD
+[2026-11-29T10:10:10.918Z] Using local cached image: semgrep/semgrep:latest
+[2026-11-29T10:10:10.919Z] [SAST] Semgrep rulesets for 'flask': p/python, p/flask, p/owasp-top-ten, /rules/custom.yaml
+[2026-11-29T10:10:10.920Z] Starting Step: SEMGREP-SAST using container semgrep/semgrep:latest...
+[2026-11-29T10:10:28.558Z] [SEMGREP-SAST] �
+[2026-11-29T10:10:28.559Z] [SEMGREP-SAST] ┌─────────────┐
+[2026-11-29T10:10:28.560Z] [SEMGREP-SAST] │ Scan Status │
+[2026-11-29T10:10:28.560Z] [SEMGREP-SAST] └─────────────┘
+[2026-11-29T10:10:28.561Z] [SEMGREP-SAST] 7  Scanning 4 files tracked by git with 565 Code rules:
+[2026-11-29T10:10:28.567Z] [SEMGREP-SAST] 6
+[2026-11-29T10:10:28.567Z] [SEMGREP-SAST] Language      Rules   Files          Origin      Rules
+[2026-11-29T10:10:28.568Z] [SEMGREP-SAST] ─────────────────────────────        ───────────────────
+[2026-11-29T10:10:28.568Z] [SEMGREP-SAST] <multilang>       5       4          Community     564
+[2026-11-29T10:10:28.568Z] [SEMGREP-SAST] python          151       1          Custom          1
+[2026-11-29T10:10:29.777Z] [SEMGREP-SAST] �
+[2026-11-29T10:10:29.778Z] [SEMGREP-SAST] ┌──────────────┐
+[2026-11-29T10:10:29.779Z] [SEMGREP-SAST] │ Scan Summary │
+[2026-11-29T10:10:29.779Z] [SEMGREP-SAST] └──────────────┘
+[2026-11-29T10:10:29.780Z] [SEMGREP-SAST] ✅ Scan completed successfully.
+[2026-11-29T10:10:29.780Z] [SEMGREP-SAST] • Findings: 1 (1 blocking)
+[2026-11-29T10:10:29.781Z] [SEMGREP-SAST] • Rules run: 156
+[2026-11-29T10:10:29.781Z] [SEMGREP-SAST] • Targets scanned: 4
+[2026-11-29T10:10:29.782Z] [SEMGREP-SAST] • Parsed lines: ~100.0%
+[2026-11-29T10:10:29.782Z] [SEMGREP-SAST] • Scan skipped:
+[2026-11-29T10:10:29.783Z] [SEMGREP-SAST] ◦ Files matching .semgrepignore patterns: 5
+[2026-11-29T10:10:29.785Z] [SEMGREP-SAST] • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+[2026-11-29T10:10:29.785Z] [SEMGREP-SAST] Ran 156 rules on 4 files: 1 finding.
+[2026-11-29T10:10:29.917Z] [SEMGREP-SAST] O
+[2026-11-29T10:10:29.917Z] [SEMGREP-SAST] A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+[2026-11-29T10:10:30.554Z] Step Completed: SEMGREP-SAST
+[2026-11-29T10:10:30.556Z] [SAST] Semgrep: 1 alert(s) found.
+[2026-11-29T10:10:30.585Z] [SAST] Bandit not installed — skipping Python-specific scan.
+[2026-11-29T10:10:30.631Z] Using local cached image: ghcr.io/google/osv-scanner:latest
+[2026-11-29T10:10:30.632Z] Starting Step: OSV-SCAN using container ghcr.io/google/osv-scanner:latest...
+[2026-11-29T10:10:31.263Z] [OSV-SCAN] Scanning dir /workspace
+[2026-11-29T10:10:31.265Z] [OSV-SCAN] %Starting filesystem walk for root: /
+[2026-11-29T10:10:32.092Z] [OSV-SCAN] �Neither CPE nor PURL found for package: {BOMRef:bom-ref:pip MIMEType: Type:library Supplier:<nil> Manufacturer:<nil> Author: Authors:<nil> Publisher: Group: Name:pip Version: Description: Scope: Hashes:<nil> Licenses:<nil> Copyright: CPE: PackageURL: OmniborID:<nil> SWHID:<nil> SWID:<nil> Modified:<nil> Pedigree:<nil> ExternalReferences:<nil> Properties:<nil> Components:<nil> Evidence:<nil> ReleaseNotes:<nil> ModelCard:<nil> Data:<nil> CryptoProperties:<nil> Tags:<nil> IsExternal:<nil> PatentAssertions:<nil> VersionRange: Signature:<nil>}
+[2026-11-29T10:10:32.093Z] [OSV-SCAN] Scanned /workspace/.venv/lib/python3.12/site-packages/pip/_vendor/bom.cdx.json file and found 18 packages
+[2026-11-29T10:10:32.673Z] [OSV-SCAN] �Scanned /workspace/.venv/lib/python3.12/site-packages/psycopg2_binary-2.9.13.dist-info/sboms/auditwheel.cdx.json file and found 10 packages
+[2026-11-29T10:10:32.806Z] [OSV-SCAN] >Scanned /workspace/requirements.txt file and found 3 packages
+[2026-11-29T10:10:32.807Z] [OSV-SCAN] qEnd status: 213 dirs visited, 1701 inodes visited, 3 Extract calls, 1.543513147s elapsed, 1.543513386s wall time
+[2026-11-29T10:10:32.950Z] [OSV-SCAN] 6Filtered 9 local/unscannable package/s from the scan.
+[2026-11-29T10:10:38.562Z] [!] OSV completed: Container exited with non-zero: 1
+[2026-11-29T10:10:38.564Z] [OSV] Dependency scan: 1 match(es) found.
+[2026-11-29T10:10:38.616Z] Using local cached image: aquasec/trivy:latest
+[2026-11-29T10:10:38.617Z] Starting Step: TRIVY-SEC-SCAN using container aquasec/trivy:latest...
+[2026-11-29T10:10:39.416Z] [TRIVY-SEC-SCAN] �2026-11-29T10:10:39ZINFO[vulndb] Need to update DB
+[2026-11-29T10:10:39.417Z] [TRIVY-SEC-SCAN] 2026-11-29T10:10:39ZINFO[vulndb] Downloading vulnerability DB...
+[2026-11-29T10:10:39.417Z] [TRIVY-SEC-SCAN] 2026-11-29T10:10:39ZINFO[vulndb] Downloading artifact...repo="mirror.gcr.io/aquasec/trivy-db:2"
+[2026-11-29T10:10:59.560Z] [TRIVY-SEC-SCAN] d191.25 KiB / 138.78 MiB [>___________________________________________________________] 0.13% ? p/s ?d1.31 MiB / 138.78 MiB [>_____________________________________________________________] 0.95% ? p/s ?d3.53 MiB / 138.78 MiB [->____________________________________________________________] 2.54% ? p/s ?d5.89 MiB / 138.78 MiB [-->______________________________________________] 4.24% 9.51 MiB p/s ETA 13sd8.30 MiB / 138.78 MiB [-->______________________________________________] 5.98% 9.51 MiB p/s ETA 13sd10.61 MiB / 138.78 MiB [--->____________________________________________] 7.64% 9.51 MiB p/s ETA 13sd13.23 MiB / 138.78 MiB [---->___________________________________________] 9.53% 9.68 MiB p/s ETA 12sd14.83 MiB / 138.78 MiB [----->_________________________________________] 10.68% 9.68 MiB p/s ETA 12sd16.73 MiB / 138.78 MiB [----->_________________________________________] 12.06% 9.68 MiB p/s ETA 12sd18.92 MiB / 138.78 MiB [------>________________________________________] 13.63% 9.67 MiB p/s ETA 12sd21.20 MiB / 138.78 MiB [------->_______________________________________] 15.28% 9.67 MiB p/s ETA 12sd23.20 MiB / 138.78 MiB [------->_______________________________________] 16.72% 9.67 MiB p/s ETA 11sd25.58 MiB / 138.78 MiB [-------->______________________________________] 18.43% 9.76 MiB p/s ETA 11sd27.73 MiB / 138.78 MiB [--------->_____________________________________] 19.98% 9.76 MiB p/s ETA 11sd29.33 MiB / 138.78 MiB [--------->_____________________________________] 21.13% 9.76 MiB p/s ETA 11sd31.80 MiB / 138.78 MiB [---------->____________________________________] 22.91% 9.80 MiB p/s ETA 10sd34.67 MiB / 138.78 MiB [----------->___________________________________] 24.98% 9.80 MiB p/s ETA 10sd37.23 MiB / 138.78 MiB [------------>__________________________________] 26.83% 9.80 MiB p/s ETA 10sd40.05 MiB / 138.78 MiB [------------->_________________________________] 28.85% 10.06 MiB p/s ETA 9sd41.48 MiB / 138.78 MiB [-------------->________________________________] 29.89% 10.06 MiB p/s ETA 9sd44.23 MiB / 138.78 MiB [-------------->________________________________] 31.87% 10.06 MiB p/s ETA 9sd46.36 MiB / 138.78 MiB [--------------->_______________________________] 33.40% 10.09 MiB p/s ETA 9sd48.73 MiB / 138.78 MiB [---------------->______________________________] 35.11% 10.09 MiB p/s ETA 8sd51.05 MiB / 138.78 MiB [----------------->_____________________________] 36.78% 10.09 MiB p/s ETA 8sd53.14 MiB / 138.78 MiB [----------------->_____________________________] 38.29% 10.16 MiB p/s ETA 8sd55.86 MiB / 138.78 MiB [------------------>____________________________] 40.25% 10.16 MiB p/s ETA 8sd57.14 MiB / 138.78 MiB [------------------->___________________________] 41.17% 10.16 MiB p/s ETA 8sd59.26 MiB / 138.78 MiB [-------------------->__________________________] 42.70% 10.17 MiB p/s ETA 7sd60.92 MiB / 138.78 MiB [-------------------->__________________________] 43.90% 10.17 MiB p/s ETA 7sd62.58 MiB / 138.78 MiB [--------------------->_________________________] 45.09% 10.17 MiB p/s ETA 7sd62.64 MiB / 138.78 MiB [--------------------->__________________________] 45.13% 9.87 MiB p/s ETA 7sd64.20 MiB / 138.78 MiB [---------------------->_________________________] 46.26% 9.87 MiB p/s ETA 7sd68.26 MiB / 138.78 MiB [----------------------->________________________] 49.19% 9.87 MiB p/s ETA 7sd70.55 MiB / 138.78 MiB [----------------------->_______________________] 50.83% 10.09 MiB p/s ETA 6sd72.76 MiB / 138.78 MiB [------------------------>______________________] 52.43% 10.09 MiB p/s ETA 6sd74.73 MiB / 138.78 MiB [------------------------->_____________________] 53.85% 10.09 MiB p/s ETA 6sd76.73 MiB / 138.78 MiB [------------------------->_____________________] 55.29% 10.10 MiB p/s ETA 6sd78.14 MiB / 138.78 MiB [-------------------------->____________________] 56.30% 10.10 MiB p/s ETA 6sd80.17 MiB / 138.78 MiB [--------------------------->___________________] 57.77% 10.10 MiB p/s ETA 5sd82.42 MiB / 138.78 MiB [--------------------------->___________________] 59.39% 10.06 MiB p/s ETA 5sd85.11 MiB / 138.78 MiB [---------------------------->__________________] 61.32% 10.06 MiB p/s ETA 5sd86.39 MiB / 138.78 MiB [----------------------------->_________________] 62.25% 10.06 MiB p/s ETA 5sd86.39 MiB / 138.78 MiB [----------------------------->__________________] 62.25% 9.84 MiB p/s ETA 5sd88.73 MiB / 138.78 MiB [------------------------------>_________________] 63.94% 9.84 MiB p/s ETA 5sd93.36 MiB / 138.78 MiB [-------------------------------->_______________] 67.27% 9.84 MiB p/s ETA 4sd96.01 MiB / 138.78 MiB [-------------------------------->______________] 69.18% 10.24 MiB p/s ETA 4sd98.89 MiB / 138.78 MiB [--------------------------------->_____________] 71.25% 10.24 MiB p/s ETA 3sd101.20 MiB / 138.78 MiB [--------------------------------->____________] 72.92% 10.24 MiB p/s ETA 3sd103.48 MiB / 138.78 MiB [---------------------------------->___________] 74.56% 10.38 MiB p/s ETA 3sd106.48 MiB / 138.78 MiB [----------------------------------->__________] 76.72% 10.38 MiB p/s ETA 3sd109.33 MiB / 138.78 MiB [------------------------------------>_________] 78.77% 10.38 MiB p/s ETA 2sd111.95 MiB / 138.78 MiB [------------------------------------->________] 80.67% 10.62 MiB p/s ETA 2sd113.76 MiB / 138.78 MiB [------------------------------------->________] 81.97% 10.62 MiB p/s ETA 2sd114.98 MiB / 138.78 MiB [-------------------------------------->_______] 82.85% 10.62 MiB p/s ETA 2sd117.70 MiB / 138.78 MiB [--------------------------------------->______] 84.81% 10.56 MiB p/s ETA 1sd120.17 MiB / 138.78 MiB [--------------------------------------->______] 86.59% 10.56 MiB p/s ETA 1sd122.70 MiB / 138.78 MiB [---------------------------------------->_____] 88.41% 10.56 MiB p/s ETA 1sd124.80 MiB / 138.78 MiB [----------------------------------------->____] 89.92% 10.64 MiB p/s ETA 1sd125.67 MiB / 138.78 MiB [----------------------------------------->____] 90.55% 10.64 MiB p/s ETA 1sd126.48 MiB / 138.78 MiB [----------------------------------------->____] 91.14% 10.64 MiB p/s ETA 1sd129.33 MiB / 138.78 MiB [------------------------------------------>___] 93.18% 10.44 MiB p/s ETA 0sd131.83 MiB / 138.78 MiB [------------------------------------------->__] 94.99% 10.44 MiB p/s ETA 0sd133.83 MiB / 138.78 MiB [-------------------------------------------->_] 96.43% 10.44 MiB p/s ETA 0sd136.45 MiB / 138.78 MiB [--------------------------------------------->] 98.32% 10.53 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [-------------------------------------------->] 100.00% 10.53 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [-------------------------------------------->] 100.00% 10.53 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [-------------------------------------------->] 100.00% 10.10 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [-------------------------------------------->] 100.00% 10.10 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [-------------------------------------------->] 100.00% 10.10 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 9.45 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 9.45 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 9.45 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 8.84 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 8.84 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 8.84 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 8.27 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 8.27 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 8.27 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 7.74 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 7.74 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 7.74 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 7.24 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 7.24 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 7.24 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 6.77 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 6.77 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 6.77 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 6.33 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 6.33 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 6.33 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 5.93 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [--------------------------------------------->] 100.00% 5.93 MiB p/s ETA 0sd138.78 MiB / 138.78 MiB [-------------------------------------------------] 100.00% 7.54 MiB p/s 19sl2026-11-29T10:10:59ZINFO[vulndb] Artifact successfully downloadedrepo="mirror.gcr.io/aquasec/trivy-db:2"
+[2026-11-29T10:10:59.613Z] [TRIVY-SEC-SCAN] �2026-11-29T10:10:59ZINFO[vuln] Vulnerability scanning is enabled
+[2026-11-29T10:10:59.617Z] [TRIVY-SEC-SCAN] 2026-11-29T10:10:59ZINFO[license] License scanning is enabled
+[2026-11-29T10:10:59.690Z] [TRIVY-SEC-SCAN] �2026-11-29T10:10:59ZWARN[pip] Unable to find python `site-packages` directory. License detection is skipped.err="unable to find path to Python executable"
+[2026-11-29T10:10:59.697Z] [TRIVY-SEC-SCAN] 2026-11-29T10:10:59ZINFONumber of language-specific filesnum=1
+[2026-11-29T10:10:59.698Z] [TRIVY-SEC-SCAN] 2026-11-29T10:10:59ZINFO[pip] Detecting vulnerabilities...
+[2026-11-29T10:11:00.597Z] Step Completed: TRIVY-SEC-SCAN
+[2026-11-29T10:11:00.599Z] Starting Step: TRIVY-SBOM using container aquasec/trivy:latest...
+[2026-11-29T10:11:01.062Z] [TRIVY-SBOM] �2026-11-29T10:11:01ZINFO"--format cyclonedx" disables security scanning. Specify "--scanners vuln" explicitly if you want to include vulnerabilities in the "cyclonedx" report.
+[2026-11-29T10:11:01.076Z] [TRIVY-SBOM] �2026-11-29T10:11:01ZWARN[pip] Unable to find python `site-packages` directory. License detection is skipped.err="unable to find path to Python executable"
+[2026-11-29T10:11:01.079Z] [TRIVY-SBOM] B2026-11-29T10:11:01ZINFONumber of language-specific filesnum=1
+[2026-11-29T10:11:01.460Z] Step Completed: TRIVY-SBOM
+[2026-11-29T10:11:01.462Z] [SECURITY] Trivy: 0 container/library vulnerability findings.
+[2026-11-29T10:11:01.557Z] [SCA] CycloneDX SBOM saved (4fa40e39-9c50-4025-9156-9f98918e0ec4.cdx.json).
+[2026-11-29T10:11:01.560Z] Packaging build artifact ZIP...
+[2026-11-29T10:11:01.574Z] Artifact ready at DevOps/artifacts/4fa40e39-9c50-4025-9156-9f98918e0ec4-artifact.zip
+[2026-11-29T10:11:01.576Z] Build pipeline completed successfully.
+[2026-11-29T10:11:01.576Z] Launching live preview on port 3000...
+[2026-11-29T10:11:02.105Z] [PREVIEW] Spawning live preview in isolated container: devops-preview-4fa40e39-9c50-4025-9156-9f98918e0ec4
+[2026-11-29T10:11:02.106Z] [PREVIEW] Image: python:3.12-slim
+[2026-11-29T10:11:02.163Z] [PREVIEW] Using local cached image: python:3.12-slim
+[2026-11-29T10:11:02.223Z] [PREVIEW] Created isolated database network: devops-net-4fa40e39-9c50-4025-9156-9f98918e0ec4
+[2026-11-29T10:11:02.232Z] [PREVIEW] Creating new database container: postgres:15-alpine (devops-db-postgres-4fa40e39-9c50-4025-9156-9f98918e0ec4)
+[2026-11-29T10:11:02.297Z] [PREVIEW] Using local cached image: postgres:15-alpine
+[2026-11-29T10:11:02.730Z] [PREVIEW] Database container is ready: devops-db-postgres-4fa40e39-9c50-4025-9156-9f98918e0ec4
+[2026-11-29T10:11:02.732Z] [DOCKER-ENV-DEBUG] Generated Env: ["PORT=3000","SERVER_PORT=3000","NODE_ENV=production","DATABASE_URL=postgresql://postgres@devops-db-postgres-4fa40e39-9c50-4025-9156-9f98918e0ec4:5432/preview_db","POSTGRES_URI=***REDACTED***","FLASK_APP=app.py","FLASK_ENV=production","PYTHONUNBUFFERED=1","PYTHONDONTWRITEBYTECODE=1"]
+[2026-11-29T10:11:02.733Z] Workspace retained for live preview process and AI agent diagnostics.
+[2026-11-29T10:11:03.297Z] [HEALTH] Waiting for app on port 3000 (timeout: 10 min)…
+[2026-11-29T10:11:03.303Z] [HEALTH] ⏳ Waiting for app on port 3000… (0s elapsed, attempt #1)
+[2026-11-29T10:11:06.319Z] [HEALTH] ⏳ Waiting for app on port 3000… (3s elapsed, attempt #2)
+[2026-11-29T10:11:09.332Z] [HEALTH] ⏳ Waiting for app on port 3000… (6s elapsed, attempt #3)
+[2026-11-29T10:11:12.348Z] [HEALTH] ⏳ Waiting for app on port 3000… (9s elapsed, attempt #4)
+[2026-11-29T10:11:15.356Z] [HEALTH] ⏳ Waiting for app on port 3000… (12s elapsed, attempt #5)
+[2026-11-29T10:11:18.371Z] [HEALTH] ⏳ Waiting for app on port 3000… (15s elapsed, attempt #6)
+[2026-11-29T10:11:21.378Z] [HEALTH] ⏳ Waiting for app on port 3000… (18s elapsed, attempt #7)
+[2026-11-29T10:11:24.396Z] [HEALTH] ⏳ Waiting for app on port 3000… (21s elapsed, attempt #8)
+[2026-11-29T10:11:27.416Z] [HEALTH] ⏳ Waiting for app on port 3000… (24s elapsed, attempt #9)
+[2026-11-29T10:11:30.427Z] [HEALTH] ⏳ Waiting for app on port 3000… (27s elapsed, attempt #10)
+[2026-11-29T10:11:33.442Z] [HEALTH] ⏳ Waiting for app on port 3000… (30s elapsed, attempt #11)
+[2026-11-29T10:11:36.465Z] [HEALTH] ⏳ Waiting for app on port 3000… (33s elapsed, attempt #12)
+[2026-11-29T10:11:39.472Z] [HEALTH] ⏳ Waiting for app on port 3000… (36s elapsed, attempt #13)
+[2026-11-29T10:11:42.488Z] [HEALTH] ⏳ Waiting for app on port 3000… (39s elapsed, attempt #14)
+[2026-11-29T10:11:45.498Z] [HEALTH] ⏳ Waiting for app on port 3000… (42s elapsed, attempt #15)
+[2026-11-29T10:11:48.517Z] [HEALTH] ⏳ Waiting for app on port 3000… (45s elapsed, attempt #16)
+[2026-11-29T10:11:51.530Z] [HEALTH] ⏳ Waiting for app on port 3000… (48s elapsed, attempt #17)
+[2026-11-29T10:11:54.536Z] [HEALTH] ⏳ Waiting for app on port 3000… (51s elapsed, attempt #18)
+[2026-11-29T10:11:57.557Z] [HEALTH] ⏳ Waiting for app on port 3000… (54s elapsed, attempt #19)
+[2026-11-29T10:12:00.570Z] [HEALTH] ⏳ Waiting for app on port 3000… (57s elapsed, attempt #20)
+[2026-11-29T10:12:03.586Z] [HEALTH] ⏳ Waiting for app on port 3000… (60s elapsed, attempt #21)
+[2026-11-29T10:12:06.595Z] [HEALTH] ⏳ Waiting for app on port 3000… (63s elapsed, attempt #22)
+[2026-11-29T10:12:09.616Z] [HEALTH] ⏳ Waiting for app on port 3000… (66s elapsed, attempt #23)
+[2026-11-29T10:12:12.630Z] [HEALTH] ⏳ Waiting for app on port 3000… (69s elapsed, attempt #24)
+[2026-11-29T10:12:15.640Z] [HEALTH] ⏳ Waiting for app on port 3000… (72s elapsed, attempt #25)
+[2026-11-29T10:12:18.017Z] [APP] TRequirement already satisfied: pip in ./.venv/lib/python3.12/site-packages (25.0.1)
+[2026-11-29T10:12:18.655Z] [HEALTH] ⏳ Waiting for app on port 3000… (75s elapsed, attempt #26)
+[2026-11-29T10:12:18.856Z] [APP] Collecting pip
+[2026-11-29T10:12:19.028Z] [APP] :  Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+[2026-11-29T10:12:19.086Z] [APP] /Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+[2026-11-29T10:12:19.394Z] [APP] �   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 8.9 MB/s eta 0:00:00
+[2026-11-29T10:12:19.465Z] [APP] #Installing collected packages: pip
+[2026-11-29T10:12:19.465Z] [APP] Attempting uninstall: pip
+[2026-11-29T10:12:19.517Z] [APP] ,    Found existing installation: pip 25.0.1
+[2026-11-29T10:12:21.679Z] [HEALTH] ⏳ Waiting for app on port 3000… (78s elapsed, attempt #27)
+[2026-11-29T10:12:24.685Z] [HEALTH] ⏳ Waiting for app on port 3000… (81s elapsed, attempt #28)
+[2026-11-29T10:12:27.698Z] [HEALTH] ⏳ Waiting for app on port 3000… (84s elapsed, attempt #29)
+[2026-11-29T10:12:30.713Z] [HEALTH] ⏳ Waiting for app on port 3000… (87s elapsed, attempt #30)
+[2026-11-29T10:12:33.722Z] [HEALTH] ⏳ Waiting for app on port 3000… (90s elapsed, attempt #31)
+[2026-11-29T10:12:36.737Z] [HEALTH] ⏳ Waiting for app on port 3000… (93s elapsed, attempt #32)
+[2026-11-29T10:12:39.750Z] [HEALTH] ⏳ Waiting for app on port 3000… (96s elapsed, attempt #33)
+[2026-11-29T10:12:42.765Z] [HEALTH] ⏳ Waiting for app on port 3000… (99s elapsed, attempt #34)
+[2026-11-29T10:12:43.035Z] [APP] Uninstalling pip-25.0.1:
+[2026-11-29T10:12:44.960Z] [APP] *      Successfully uninstalled pip-25.0.1
+[2026-11-29T10:12:45.776Z] [HEALTH] ⏳ Waiting for app on port 3000… (102s elapsed, attempt #35)
+[2026-11-29T10:12:48.789Z] [HEALTH] ⏳ Waiting for app on port 3000… (105s elapsed, attempt #36)
+[2026-11-29T10:12:51.809Z] [HEALTH] ⏳ Waiting for app on port 3000… (109s elapsed, attempt #37)
+[2026-11-29T10:12:54.834Z] [HEALTH] ⏳ Waiting for app on port 3000… (112s elapsed, attempt #38)
+[2026-11-29T10:12:57.846Z] [HEALTH] ⏳ Waiting for app on port 3000… (115s elapsed, attempt #39)
+[2026-11-29T10:13:00.866Z] [HEALTH] ⏳ Waiting for app on port 3000… (118s elapsed, attempt #40)
+[2026-11-29T10:13:03.877Z] [HEALTH] ⏳ Waiting for app on port 3000… (121s elapsed, attempt #41)
+[2026-11-29T10:13:06.887Z] [HEALTH] ⏳ Waiting for app on port 3000… (124s elapsed, attempt #42)
+[2026-11-29T10:13:09.897Z] [HEALTH] ⏳ Waiting for app on port 3000… (127s elapsed, attempt #43)
+[2026-11-29T10:13:12.911Z] [HEALTH] ⏳ Waiting for app on port 3000… (130s elapsed, attempt #44)
+[2026-11-29T10:13:15.931Z] [HEALTH] ⏳ Waiting for app on port 3000… (133s elapsed, attempt #45)
+[2026-11-29T10:13:18.945Z] [HEALTH] ⏳ Waiting for app on port 3000… (136s elapsed, attempt #46)
+[2026-11-29T10:13:21.957Z] [HEALTH] ⏳ Waiting for app on port 3000… (139s elapsed, attempt #47)
+[2026-11-29T10:13:24.971Z] [HEALTH] ⏳ Waiting for app on port 3000… (142s elapsed, attempt #48)
+[2026-11-29T10:13:27.994Z] [HEALTH] ⏳ Waiting for app on port 3000… (145s elapsed, attempt #49)
+[2026-11-29T10:13:31.004Z] [HEALTH] ⏳ Waiting for app on port 3000… (148s elapsed, attempt #50)
+[2026-11-29T10:13:34.018Z] [HEALTH] ⏳ Waiting for app on port 3000… (151s elapsed, attempt #51)
+[2026-11-29T10:13:37.039Z] [HEALTH] ⏳ Waiting for app on port 3000… (154s elapsed, attempt #52)
+[2026-11-29T10:13:40.051Z] [HEALTH] ⏳ Waiting for app on port 3000… (157s elapsed, attempt #53)
+[2026-11-29T10:13:43.072Z] [HEALTH] ⏳ Waiting for app on port 3000… (160s elapsed, attempt #54)
+[2026-11-29T10:13:46.090Z] [HEALTH] ⏳ Waiting for app on port 3000… (163s elapsed, attempt #55)
+[2026-11-29T10:13:49.097Z] [HEALTH] ⏳ Waiting for app on port 3000… (166s elapsed, attempt #56)
+[2026-11-29T10:13:52.105Z] [HEALTH] ⏳ Waiting for app on port 3000… (169s elapsed, attempt #57)
+[2026-11-29T10:13:55.111Z] [HEALTH] ⏳ Waiting for app on port 3000… (172s elapsed, attempt #58)
+[2026-11-29T10:13:58.125Z] [HEALTH] ⏳ Waiting for app on port 3000… (175s elapsed, attempt #59)
+[2026-11-29T10:14:01.147Z] [HEALTH] ⏳ Waiting for app on port 3000… (178s elapsed, attempt #60)
+[2026-11-29T10:14:03.848Z] [APP] Successfully installed pip-26.3
+[2026-11-29T10:14:04.158Z] [HEALTH] ⏳ Waiting for app on port 3000… (181s elapsed, attempt #61)
+[2026-11-29T10:14:07.168Z] [HEALTH] ⏳ Waiting for app on port 3000… (184s elapsed, attempt #62)
+[2026-11-29T10:14:10.189Z] [HEALTH] ⏳ Waiting for app on port 3000… (187s elapsed, attempt #63)
+[2026-11-29T10:14:13.198Z] [HEALTH] ⏳ Waiting for app on port 3000… (190s elapsed, attempt #64)
+[2026-11-29T10:14:16.207Z] [HEALTH] ⏳ Waiting for app on port 3000… (193s elapsed, attempt #65)
+[2026-11-29T10:14:19.221Z] [HEALTH] ⏳ Waiting for app on port 3000… (196s elapsed, attempt #66)
+[2026-11-29T10:14:20.216Z] [APP] <Collecting Flask==3.1.3 (from -r requirements.txt (line 1))
+[2026-11-29T10:14:20.652Z] [APP] =  Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+[2026-11-29T10:14:21.219Z] [APP] GCollecting psycopg2-binary==2.9.13 (from -r requirements.txt (line 2))
+[2026-11-29T10:14:21.356Z] [APP] r  Downloading psycopg2_binary-2.9.13-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+[2026-11-29T10:14:21.595Z] [APP] @Collecting gunicorn==27.0.1 (from -r requirements.txt (line 3))
+[2026-11-29T10:14:21.835Z] [APP] A  Downloading gunicorn-27.0.1-py3-none-any.whl.metadata (5.6 kB)
+[2026-11-29T10:14:22.031Z] [APP] LCollecting blinker>=1.9.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+[2026-11-29T10:14:22.091Z] [APP] ?  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+[2026-11-29T10:14:22.240Z] [HEALTH] ⏳ Waiting for app on port 3000… (199s elapsed, attempt #67)
+[2026-11-29T10:14:22.247Z] [APP] JCollecting click>=8.1.3 (from Flask==3.1.3->-r requirements.txt (line 1))
+[2026-11-29T10:14:22.292Z] [APP] =  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+[2026-11-29T10:14:22.466Z] [APP] QCollecting itsdangerous>=2.2.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+[2026-11-29T10:14:22.533Z] [APP] D  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+[2026-11-29T10:14:22.685Z] [APP] KCollecting jinja2>=3.1.2 (from Flask==3.1.3->-r requirements.txt (line 1))
+[2026-11-29T10:14:22.744Z] [APP] >  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+[2026-11-29T10:14:23.051Z] [APP] OCollecting markupsafe>=2.1.1 (from Flask==3.1.3->-r requirements.txt (line 1))
+[2026-11-29T10:14:23.132Z] [APP] �  Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+[2026-11-29T10:14:23.303Z] [APP] MCollecting werkzeug>=3.1.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+[2026-11-29T10:14:23.354Z] [APP] @  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+[2026-11-29T10:14:23.472Z] [APP] 2Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+[2026-11-29T10:14:23.713Z] [APP] gDownloading psycopg2_binary-2.9.13-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+[2026-11-29T10:14:24.162Z] [APP] �   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 10.6 MB/s  0:00:00
+[2026-11-29T10:14:24.223Z] [APP] 6Downloading gunicorn-27.0.1-py3-none-any.whl (263 kB)
+[2026-11-29T10:14:24.341Z] [APP] 4Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+[2026-11-29T10:14:24.416Z] [APP] 2Downloading click-8.5.1-py3-none-any.whl (126 kB)
+[2026-11-29T10:14:24.495Z] [APP] 8Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+[2026-11-29T10:14:24.582Z] [APP] 3Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+[2026-11-29T10:14:24.688Z] [APP] vDownloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+[2026-11-29T10:14:24.776Z] [APP] 5Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+[2026-11-29T10:14:25.253Z] [HEALTH] ⏳ Waiting for app on port 3000… (202s elapsed, attempt #68)
+[2026-11-29T10:14:25.626Z] [APP] |Installing collected packages: psycopg2-binary, markupsafe, itsdangerous, gunicorn, click, blinker, werkzeug, jinja2, Flask
+[2026-11-29T10:14:28.271Z] [HEALTH] ⏳ Waiting for app on port 3000… (205s elapsed, attempt #69)
+[2026-11-29T10:14:31.284Z] [HEALTH] ⏳ Waiting for app on port 3000… (208s elapsed, attempt #70)
+[2026-11-29T10:14:34.303Z] [HEALTH] ⏳ Waiting for app on port 3000… (211s elapsed, attempt #71)
+[2026-11-29T10:14:37.315Z] [HEALTH] ⏳ Waiting for app on port 3000… (214s elapsed, attempt #72)
+[2026-11-29T10:14:40.336Z] [HEALTH] ⏳ Waiting for app on port 3000… (217s elapsed, attempt #73)
+[2026-11-29T10:14:43.347Z] [HEALTH] ⏳ Waiting for app on port 3000… (220s elapsed, attempt #74)
+[2026-11-29T10:14:46.360Z] [HEALTH] ⏳ Waiting for app on port 3000… (223s elapsed, attempt #75)
+[2026-11-29T10:14:49.372Z] [HEALTH] ⏳ Waiting for app on port 3000… (226s elapsed, attempt #76)
+[2026-11-29T10:14:52.376Z] [HEALTH] ⏳ Waiting for app on port 3000… (229s elapsed, attempt #77)
+[2026-11-29T10:14:54.023Z] [APP] �Successfully installed Flask-3.1.3 blinker-1.9.0 click-8.5.1 gunicorn-27.0.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 psycopg2-binary-2.9.13 werkzeug-3.1.9
+[2026-11-29T10:14:55.394Z] [HEALTH] ⏳ Waiting for app on port 3000… (232s elapsed, attempt #78)
+[2026-11-29T10:14:57.514Z] [APP] 1 * Serving Flask app 'app.py'
+[2026-11-29T10:14:57.514Z] [APP] * Debug mode: off
+[2026-11-29T10:14:57.528Z] [APP] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+[2026-11-29T10:14:57.529Z] [APP] * Running on all addresses (0.0.0.0)
+[2026-11-29T10:14:57.529Z] [APP] * Running on http://127.0.0.1:3000
+[2026-11-29T10:14:57.530Z] [APP] * Running on http://192.168.112.3:3000
+[2026-11-29T10:14:57.530Z] [APP] [33mPress CTRL+C to quit[0m
+[2026-11-29T10:14:58.537Z] [HEALTH] ✅ App responded — HTTP 200 in 235239ms (attempt #79)
+[2026-11-29T10:14:58.539Z] [APP] @192.168.112.1 - - [29/Nov/2026 10:14:58] "GET / HTTP/1.1" 200 -
+[2026-11-29T10:16:23.338Z] [APP] @192.168.112.1 - - [29/Nov/2026 10:16:23] "GET / HTTP/1.1" 200 -
+[2026-11-29T10:16:23.407Z] [APP] M192.168.112.1 - - [29/Nov/2026 10:16:23] "GET /api/incidents HTTP/1.1" 200 -
+[2026-11-29T10:16:23.422Z] [APP] T192.168.112.1 - - [29/Nov/2026 10:16:23] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+[2026-11-29T10:16:37.836Z] [APP] [192.168.112.1 - - [29/Nov/2026 10:16:37] "[35m[1mPOST /api/incidents HTTP/1.1[0m" 201 -
+[2026-11-29T10:16:37.854Z] [APP] M192.168.112.1 - - [29/Nov/2026 10:16:37] "GET /api/incidents HTTP/1.1" 200 -
+[2026-11-29T10:17:16.623Z] [APP] @192.168.112.1 - - [29/Nov/2026 10:17:16] "GET / HTTP/1.1" 200 -
+[2026-11-29T10:17:16.659Z] [APP] M192.168.112.1 - - [29/Nov/2026 10:17:16] "GET /api/incidents HTTP/1.1" 200 -
+[2026-11-29T10:18:11.699Z] [PREVIEW] Preview container exited/stopped.
+[2026-11-29T10:18:12.608Z] [PREVIEW] Shutting down preview container...
