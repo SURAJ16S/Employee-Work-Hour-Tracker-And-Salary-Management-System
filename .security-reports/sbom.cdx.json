@@ -1,0 +1,119 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:094fe076-8424-47b3-896d-67c2656524e6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-29T10:11:01+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.73.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "dc06ea23-64e9-481e-9e0c-8698eb1f0e50",
+      "type": "application",
+      "name": "/workspace",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "b842d9c9-7586-496a-9372-1b55f1db7eaa",
+      "type": "application",
+      "name": "requirements.txt",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/flask@3.1.3",
+      "type": "library",
+      "name": "Flask",
+      "version": "3.1.3",
+      "purl": "pkg:pypi/flask@3.1.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/gunicorn@27.0.1",
+      "type": "library",
+      "name": "gunicorn",
+      "version": "27.0.1",
+      "purl": "pkg:pypi/gunicorn@27.0.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/psycopg2-binary@2.9.13",
+      "type": "library",
+      "name": "psycopg2-binary",
+      "version": "2.9.13",
+      "purl": "pkg:pypi/psycopg2-binary@2.9.13",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "b842d9c9-7586-496a-9372-1b55f1db7eaa",
+      "dependsOn": [
+        "pkg:pypi/flask@3.1.3",
+        "pkg:pypi/gunicorn@27.0.1",
+        "pkg:pypi/psycopg2-binary@2.9.13"
+      ]
+    },
+    {
+      "ref": "dc06ea23-64e9-481e-9e0c-8698eb1f0e50",
+      "dependsOn": [
+        "b842d9c9-7586-496a-9372-1b55f1db7eaa"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/flask@3.1.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/gunicorn@27.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/psycopg2-binary@2.9.13",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": []
+}
